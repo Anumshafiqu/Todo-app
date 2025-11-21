@@ -1,0 +1,57 @@
+        .parent {
+            background: linear-gradient(135deg, #6A5ACD, #4E9AF1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .todo-card {
+            width: 550px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .task-row:last-child {
+            border-bottom: none;
+        }
+
+        .task-title {
+            font-size: 16px;
+            margin-left: 8px;
+        }
+
+        .badge-completed {
+            background: #28a745;
+        }
+
+        .badge-hold {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-pending {
+            background: #0d6efd;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+        }
