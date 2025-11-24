@@ -1,6 +1,6 @@
 <div class="parent">
     <div class="todo-card">
-        
+
         <h3 class="text-center mb-1">
             ⭐ <span class="text-primary fw-bold">My ToDo App</span>
         </h3>
@@ -8,22 +8,25 @@
 
         <!-- Add Task Bar -->
         <div class="input-group mb-4">
-            <input type="text" class="form-control" placeholder="Enter new task..." (ngModelChange)="isTextfilter($event)" [(ngModel)]="taskName" name="taskName">
+            <input type="text" class="form-control" placeholder="Enter new task..." [(ngModel)]="taskName"
+                name="taskName">
             <button class="btn btn-primary" (click)="onadd()">Add</button>
+            <button class="btn btn-success" (click)="isTextfilter()">search</button>
         </div>
 
         <!-- Tasks Header -->
         <div class="d-flex justify-content-between align-items-center mb-2">
             <h5 class="m-0">Tasks</h5>
 
-            <select class="form-select w-auto">
+            <select class="form-select w-auto" (change)="onstatusfilter($event)">
                 <option>Completed</option>
                 <option>Pending</option>
                 <option>On Hold</option>
                 <option>All</option>
+                <option>New</option>
             </select>
         </div>
-         
+
         <!-- <div class="task-row">
             <div class="task-left">
                 <input type="checkbox" >
@@ -45,31 +48,36 @@
             </div>
             <span class="badge badge-pending">Pending</span>
         </div> -->
-<ul class="list-group">
+        <ul class="list-group">
 
-    @if(isfilterRecordPresent()) {
+            @if(isfilterRecordPresent()) {
 
-        @for(item of filterTextList(); track $index) {
+            @for(item of filterTextList(); track $index) {
             <li class="list-group-item d-flex justify-content-between align-items-center">
 
                 <div class="d-flex align-items-center">
-                    <input class="form-check-input me-2" type="checkbox">
+                    <select class="" (change)="changestatus(item , $event)">
+                        <option>Completed</option>
+                        <option>Pending</option>
+                        <option>On Hold</option>
+                        <option>All</option>
+                        <option>New</option>
+                    </select>
                     <span>{{ item.taskName }}</span>
                 </div>
 
                 <span class="badge bg-success">{{ item.taskStatus }}</span>
             </li>
-        }
+            }
 
-    } @else {
+            } @else {
 
-        <li class="list-group-item text-center">
-            <span class="text-danger fw-bold">No matching task found</span>
-        </li>
+            <li class="list-group-item text-center">
+                <span class="text-danger fw-bold">No matching task found</span>
+            </li>
 
-    }
+            }
 
-</ul>
+        </ul>
     </div>
 </div>
-
